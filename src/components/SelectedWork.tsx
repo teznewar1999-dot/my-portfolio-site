@@ -474,8 +474,8 @@ export function SelectedWork() {
               className="text-4xl font-semibold leading-[0.98] tracking-[-0.015em] text-[#f5f5f4] sm:text-5xl lg:text-6xl"
               style={{ fontFamily: 'var(--font-condensed)' }}
             >
-              Selected Work That{' '}
-              <span className="text-orange-500">Delivers Results</span>
+              Selected Works That{' '}
+              <span className="text-orange-500">I've Delivered</span>
             </h2>
           </div>
 
