@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://teznewar.tech/sitemap.xml

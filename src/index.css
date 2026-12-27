@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #070504;
+  --color-ember: #ea580c;
+  --color-flame: #f97316;
+  --color-copper: #fb923c;
+  --color-ink: #f5f5f4;
+  --color-muted: #a8a29e;
+  --font-display: "Anton", "Oswald", system-ui, sans-serif;
+  --font-condensed: "Oswald", "Anton", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #070504;
+    color: #f5f5f4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #070504;
+    color: #f5f5f4;
+    overflow-x: clip;
+    min-height: 100svh;
+    width: 100%;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.35);
+    color: #fff7ed;
+  }
+}
+
+/* Subtle editorial film-grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  pointer-events: none;
+}
+
+/* Reference-style burnt-orange pill CTA button */
+.cta-glow {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow:
+    0 0 28px rgba(234, 88, 12, 0.38),
+    0 8px 24px -6px rgba(234, 88, 12, 0.5),
+    inset 0 1px 0 rgba(255, 237, 213, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.25s ease;
+}
+
+.cta-glow:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 42px rgba(249, 115, 22, 0.58),
+    0 12px 32px -6px rgba(234, 88, 12, 0.68),
+    inset 0 1px 0 rgba(255, 237, 213, 0.55);
+  filter: brightness(1.06);
+}
+
+.cta-glow:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Signature white circular arrow badge inside orange CTA pills */
+.cta-arrow-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #ea580c;
+  border-radius: 9999px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-glow:hover .cta-arrow-badge {
+  transform: translate(1px, -1px) rotate(6deg);
+}
+
+/* Glassmorphic dark pill / surface */
+.glass-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 18, 12, 0.64) 0%,
+    rgba(11, 7, 5, 0.78) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 247, 237, 0.1);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 237, 213, 0.08);
+}
+
+/* Reference-style tall editorial hero display wordmark */
+.hero-wordmark {
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(245, 245, 244, 0.9) 56%,
+    rgba(251, 146, 60, 0.55) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Seamless infinite horizontal marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Soft copper ambient pulse */
+@keyframes ember-breathe {
+  0%, 100% {
+    opacity: 0.76;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.ember-pulse {
+  animation: ember-breathe 7s ease-in-out infinite;
+}
+
+/* Subtle horizontal dot grid pattern inside browser preview stage */
+.preview-stage-bg {
+  background-color: #0e0906;
+  background-image: radial-gradient(rgba(255, 237, 213, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .ember-pulse {
+    animation: none;
+  }
+}
